@@ -40,17 +40,22 @@
 - 农历 `from_lunar` 支持闰月（P10）：lunar_python 负数月份约定 + 回读校验，不存在的闰月报错。
 - 持续事件悬停进度提示（F1）：Tooltip 显示光标所在「Year N of M」（旧版「第N年/共M年」移植）。
 - 时间轴中心编辑增强（F2/F3/F4）：右键 New event 预填点击处轴时间（T5-1）；保存后视图自动跳转到事件（T5-2，已在屏内不动）；单击事件在右侧 Event Details 面板展开完整正文（T5-5，`itemClicked` 信号实发，点击/拖拽按位移阈值区分）。
+- 非模态侧边编辑器 `EventEditorDock`（F5，T5-3）：编辑时时间轴保持可见可操作；隐藏 dock 保留未保存内容，显式关闭按 dirty flag 提示。
+- 快速录入 `QuickEntryDialog`（F6，T5-4）：标题 + 自然语言时间一步成事件，位置感知预填。
+- BCE 天文纪年日期控件 `AstroDatePickerDialog`（F7）：编辑器 Calendar 对超 Qt 公元 1-9999 范围的日期路由到自绘年/月/日控件（0=公元前1年）。
+- 刻度轴时/分/秒层级与三级显示降级（F8）：Hour/Minute 层级注册；史前仅年份、远古 BP 格式。
+
+### Agent API 与 Web 前端
+
+- `JsonFileAdapter`（F9）：schema `universal-history/v1`，since/until 为 JDN 微秒整数；与 HisFileAdapter 共享 sha256 冲突检测。
+- Agent API（F10）：FastAPI 服务端 `universal_history/service/`——REST `/api/schema`、`/api/sources`、`/api/events`（含过滤与 index 形返回）、`/api/events/{uuid}`、`/api/parse_time`，POST/DELETE 事件；WebSocket `/ws` 广播全部 Workspace 信号；入口 `python -m universal_history.service`（加载 .his/.json）。
+- Web 前端（F11）：`service/web/index.html` 单文件 canvas 应用，复刻桌面端时间轴设计（Thread 布局、平移缩放、悬停、LOD 刻度）；JS 历法换算与 Python 端逐点对拍一致（含 BCE、1582、闰日）。
+- 部署打包（F12）：`packaging/universal_history.spec`（桌面端 windowed）与 `packaging/service.spec`（服务端 console）；pyproject 增 `service` extra、`universal-history-server` 入口与 package-data；两个 spec 均经真实 PyInstaller 构建验证，冻结服务端冒烟通过。
 
 ## 未完成
 
-- Agent API：尚未提供 REST/WebSocket 接口，也没有 LLM schema 和事件广播协议。
-- Web 前端：尚未实现。
-- 非 `.his` 持久化：JSON、数据库和网络 Adapter 仍是设计预留。
-- 权限与协同：未实现 owner/visibility、proposal 或 review 模型。
-- 部署打包：当前仓库提供源码运行方式，尚未建立正式发布产物。
-- T5 时间轴中心编辑增强（known-issues §4 #34）：非模态侧边编辑器（T5-3）、轴上快速录入（T5-4）仍排期；位置感知新建 / 保存后跳转 / 单击详情面板已完成（F2/F3/F4）。
-- BCE 自绘年/月/日录入控件（决策第二阶段，排期后期）。
-- 刻度轴三级显示降级（史前仅年份 / 远古 BP 格式）与时/分/秒层级——排期（`spec/how/02-tick-stepper.md` §6）。
+- 非 `.his`/JSON 持久化：数据库和网络 Adapter 仍是设计预留。
+- 权限与协同：未实现 owner/visibility、proposal 或 review 模型；Agent API 暂无认证。
 - 只读 / Web source 的保存拒绝逻辑（当前无此类 source 类型，登记为预留）。
 
 ## 依赖与环境注意
@@ -60,9 +65,11 @@
 ```text
 PyQt6>=6.0,<7.0
 lunar_python>=1.0
+fastapi>=0.110            # Agent API / Web 前端（service extra）
+uvicorn[standard]>=0.29   # 同上
 ```
 
-`requests` 为可选依赖（仅加载 Web source 时惰性 import）。建议使用独立虚拟环境。P4 起代码不再依赖 sibling `History/` 仓库；仅默认数据目录 `History/depot` 按路径引用（假定完整工作区中 `History/` 与 `UniversalHistory/` 同级，可通过 `HisFileAdapter(depot_root=...)` 注入其他位置）。
+桌面端仅前两项必需；`fastapi`/`uvicorn` 对应 `pip install -e .[service]`。`requests` 为可选依赖（仅加载 Web source 时惰性 import）。建议使用独立虚拟环境。打包产物由 PyInstaller spec 生成：`pyinstaller packaging/universal_history.spec`（桌面端）、`pyinstaller packaging/service.spec`（Agent API 服务端），产物输出到 `dist/`。P4 起代码不再依赖 sibling `History/` 仓库；仅默认数据目录 `History/depot` 按路径引用（假定完整工作区中 `History/` 与 `UniversalHistory/` 同级，可通过 `HisFileAdapter(depot_root=...)` 注入其他位置）。
 
 ## 最近验证
 
@@ -85,12 +92,15 @@ QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -v
 - P10：农历 `from_lunar` 闰月修复（#13）。
 - P11：i18n 中文文案全量补齐（含 Help/About 长文本与保存冲突对话框）。
 - F1–F4：持续事件悬停进度提示（「Year N of M」）；T5-1 位置感知新建、T5-2 保存后视图跳转、T5-5 单击详情侧边面板（`tests/ui_tests/test_details_panel.py`、`test_position_aware_create.py`、`tests/render_tests/test_reveal_time.py`、`test_hover_progress.py`）。
+- F5–F8：T5-3 非模态侧边编辑器、T5-4 快速录入、BCE 天文纪年日期控件、刻度时/分/秒层级与三级显示降级——known-issues #32/#34 清零，T5 全绿。
+- F9–F11：JsonFileAdapter（schema `universal-history/v1`）；Agent API（FastAPI REST + WebSocket，`tests/service_tests/`）；Web 前端（单文件 canvas，JS 历法换算与 Python 端对拍一致，服务器冒烟通过）。
+- F12：PyInstaller 打包配置（`packaging/` 两个 spec，均实际构建验证；冻结服务端 `/` 与 `/api/sources` 冒烟 200）。
 
 ```bash
 QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -v
 ```
 
-结果：175 个测试全部通过（F4 后）。
+结果：216 个测试全部通过（F12 后）。
 
 ## 最新设计裁决（记录于 UniversalHistory/docs/spec/）
 
@@ -107,5 +117,5 @@ QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -v
 
 1. ~~建立可脱离 sibling 仓库导入的解析器边界，评估将旧 `.his` 解析逻辑迁移进 `UniversalHistory` 或独立包~~ ✅ P4 已完成（2026-09-18）。
 2. ~~为 `Workspace` 和 `HisFileAdapter` 补充保存冲突、空 source、重复 UUID 等边界测试~~ ✅ P5/P6 已完成（2026-09-18）。
-3. 定义 Agent Service 的最小 JSON schema 和 UI 同步信号/事件流。
-4. 引入 FastAPI/WebSocket 最小后端，复用 `Event`、`EventIndex` 和 `Workspace` 语义。
+3. ~~定义 Agent Service 的最小 JSON schema 和 UI 同步信号/事件流~~ ✅ F10 已完成（2026-09-18，`service/agent_api.py`，`spec/how/16-agent-api.md`）。
+4. ~~引入 FastAPI/WebSocket 最小后端，复用 `Event`、`EventIndex` 和 `Workspace` 语义~~ ✅ F10/F11 已完成（2026-09-18，REST/WS + canvas Web 前端）。

@@ -69,13 +69,16 @@ universal-history
 ## 功能概览
 
 - 统一时间模型：`JDNTimestamp` 使用微秒定点整数和外推格里高利历；天文纪年中 `0` 表示公元前 1 年。
-- 旧格式兼容：`HisFileAdapter` 复用 `History` 解析器读取 `.his`，编辑和删除后可写回原文件。
+- 旧格式兼容：`HisFileAdapter` 用移植进 `universal_history/parsing/` 的解析器读写 `.his`（对旧仓库无代码级依赖）；`JsonFileAdapter` 提供第二持久化格式（schema `universal-history/v1`）。
 - 工作区模型：`Event`、`EventIndex`、`Workspace` 分离数据、轻量索引和 UI，并通过信号刷新界面。
-- 时间轴渲染：支持拖拽、滚轮浏览、`Ctrl+滚轮` 缩放、单点/持续事件布局、多 Thread 对照。
+- 时间轴渲染：支持拖拽、滚轮浏览、`Ctrl+滚轮` 缩放、单点/持续事件布局、多 Thread 对照；刻度轴 LOD 多层淡入淡出，含时/分/秒层级与史前/远古（BP）显示降级。
 - 横纵切换：通过统一逻辑坐标与 `QTransform` 在横向和纵向间切换。
 - 编辑与过滤：事件编辑器支持时间、地点、人物、组织、标签、标题、简介和事件正文；过滤器结果会复用单独的 `__filter__` Thread。
+- 时间轴中心编辑：位置感知新建（右键预填点击处时间）、保存后视图跳转、单击详情面板、非模态侧边编辑器、快速录入（标题+时间一步成事件）、BCE 天文纪年日期控件。
 - 多国语言：英文为源文案，翻译以 JSON 文件提供（内置 `zh_CN`）；通过 `--lang zh_CN` 参数或 `UH_LANGUAGE` 环境变量切换，默认跟随系统语言。
-- 数据安全：编辑器带未保存变动标志（dirty flag），切换记录 / 新建 / 取消 / 关闭时提示保存或放弃；退出应用有确认框。
+- 数据安全：编辑器带未保存变动标志（dirty flag），切换记录 / 新建 / 取消 / 关闭时提示保存或放弃；退出应用有确认框；保存经 sha256 指纹做冲突检测。
+- Agent API 与 Web 前端：`python -m universal_history.service file.his` 启动 FastAPI REST + WebSocket 服务与 canvas Web 时间轴（`pip install -e .[service]`）。
+- 打包发布：`packaging/` 提供 PyInstaller spec（桌面端与 Agent API 服务端），构建产物输出到 `dist/`。
 
 ### 常用操作
 
@@ -120,9 +123,10 @@ QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -v
 
 - `UniversalHistory/universal_history/chrono/`：JDN 时间、历史时间适配、农历桥接和刻度步进。
 - `UniversalHistory/universal_history/models/`：事件、索引和工作区。
-- `UniversalHistory/universal_history/adapters/`：`.his` 读写和未来格式适配层。
+- `UniversalHistory/universal_history/adapters/`：`.his` 与 JSON 读写适配层。
 - `UniversalHistory/universal_history/render/`：坐标系、Thread/Track 布局和绘制。
-- `UniversalHistory/universal_history/ui/`：主窗口操作、编辑器、过滤器和 Thread 管理对话框。
+- `UniversalHistory/universal_history/ui/`：主窗口操作、编辑器、侧边编辑面板、快速录入、BCE 日期控件、过滤器和 Thread 管理对话框。
+- `UniversalHistory/universal_history/service/`：Agent API（REST/WebSocket）与 Web 前端（`web/index.html`）。
 
 详细设计见 [`UniversalHistory/docs/core_design.md`](UniversalHistory/docs/core_design.md)、[`UniversalHistory/docs/zoom_design.md`](UniversalHistory/docs/zoom_design.md) 和 [`migration_analysis.md`](migration_analysis.md)。
 
@@ -131,16 +135,16 @@ QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -v
 当前状态摘要见 [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md)。简而言之：
 
 1. `History` 的数据格式、时间解析和布局经验已经迁移到 `UniversalHistory`。
-2. 事件模型、`.his` 读写、PyQt6 时间轴、事件编辑器和基础过滤器已有实现。
-3. Agent API、Web 前端、权限和协同编辑仍是预留阶段。
+2. 事件模型、`.his`/JSON 读写、PyQt6 时间轴、事件编辑器、时间轴中心编辑增强和过滤器均已完成。
+3. Agent API 与 Web 前端已交付（REST/WS + canvas 前端，F10/F11）；权限、认证和协同编辑仍是预留阶段。
 
 旧版程序的完整行为规格（含缺陷清单与迁移决策建议）见 [`docs/history_legacy_spec/`](docs/history_legacy_spec/README.md)；新版的行为规格（WHY/WHAT/HOW，操作逻辑继承旧版+优化、底层按新设计）见 `UniversalHistory/docs/spec/`。
 
 ## 已知边界
 
-- `HisFileAdapter` 依赖同级 `History/` 目录来复用旧解析器；单独分发 `UniversalHistory` 包时需要处理该依赖。
-- 旧解析器导入 `requests`，因此当前运行环境需要额外安装该包。
-- 目前持久化主要面向 `.his` 文本格式，JSON、数据库和网络源仍需扩展 Adapter 层。
+- `.his` 解析器已移植进 `UniversalHistory/universal_history/parsing/`，对同级 `History/` 仓库无代码级依赖；`History/depot` 仅按路径作为默认数据目录。
+- 旧解析器仅在加载 Web source 时惰性导入 `requests`，本地文件不依赖该包。
+- 持久化已覆盖 `.his` 文本与 JSON（`universal-history/v1`）；数据库和网络源仍需扩展 Adapter 层。
 - 过滤结果使用内存中的 `__filter__` Thread，不对应可写文件。
 - 旧版 `History` GUI 继续使用 PyQt5，不建议在现代 Python 环境中作为迁移基础；它当前主要作为参考实现和解析器来源。
 
