@@ -66,6 +66,8 @@ python -m pip install -e .
 universal-history
 ```
 
+程序界面支持中英双语：英文为源文案，中文经 `UniversalHistory/universal_history/translations/zh_CN.json` 提供；用 `--lang zh_CN` 参数或 `UH_LANGUAGE` 环境变量切换，默认跟随系统语言。`UniversalHistory` 的说明文档同样有双语版本：[`README.md`](UniversalHistory/README.md)（English）/ [`README.zh_CN.md`](UniversalHistory/README.zh_CN.md)（中文）。
+
 ## 功能概览
 
 - 统一时间模型：`JDNTimestamp` 使用微秒定点整数和外推格里高利历；天文纪年中 `0` 表示公元前 1 年。
