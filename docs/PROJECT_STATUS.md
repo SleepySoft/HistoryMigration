@@ -4,7 +4,7 @@
 
 ## 当前阶段
 
-`UniversalHistory` 已经越过“仅时间轴 Demo”阶段，具备最小可用的桌面时间轴应用。旧版 `History` 继续作为参考实现和 `.his` 解析器来源。
+`UniversalHistory` 已经越过“仅时间轴 Demo”阶段，具备最小可用的桌面时间轴应用。旧版 `History` 继续作为参考实现；`.his` 解析器已于 P4 移植进 `UniversalHistory/universal_history/parsing/`，不再依赖旧仓库代码（`History/depot` 仍作为默认数据目录）。
 
 ## 已完成
 
@@ -20,16 +20,26 @@
 - `Event` 承载 UUID、source、起止时间和标签。
 - `EventIndex` 承担轻量渲染索引。
 - `Workspace` 聚合多个 source，并提供增加、更新、删除、查询和信号通知。
-- `HisFileAdapter` 可读取 `History` 的 `.his` 文件，并把编辑和删除结果写回原 source。
-- 旧 `HistoryTime` 的自然语言时间解析通过适配层转换为 `JDNTimestamp`。
+- `.his` 解析器已移植进 `universal_history/parsing/`（P4）：TokenParser / LabelTagParser / HistoryRecord / HistoryRecordLoader / 自然语言时间 / 中文数字转换；行为与旧版逐字一致，并修复旧版解析缺陷 #1/#2/#3/#4/#5/#6/#7/#9（`decimal_year_to_tick` 补实现、重复 label 合并、断链访问器、深拷贝、保序去重、加载失败可区分、目录加载过滤 `.his`）。
+- `HisFileAdapter` 可读取 `.his` 文件，并把编辑和删除结果写回原 source；加载失败抛异常并在 UI 弹窗反馈。
+- 自然语言时间解析经 `chrono/history_time_adapter.py` 桥接为 `JDNTimestamp`。
 
 ### 桌面应用
 
-- `TimelineView` 支持 Thread 布局、平移、缩放、悬停提示、双击编辑和右键菜单。
+- `TimelineView` 支持 Thread 布局、平移、缩放、悬停提示、双击编辑和右键菜单；方向键平滑滚动（P7）；绘制与命中按可见时间范围裁剪（P9）。
+- 刻度轴 LOD 多层渲染（P9）：主/副刻度密度驱动淡入淡出（50–100px 淡入、100–300px 主刻度、>300px 淡背景层），缩放临界不再跳变。
 - 支持左右两侧多 Thread、Thread share、横纵切换和适配当前数据范围。
-- `EventEditor` 可新建、更新和删除事件，并写回 source。
-- `FilterDialog` 可按 source、focus label、包含/排除标签和时间范围筛选。
+- `EventEditor` 可新建、更新和删除事件，并写回 source；Apply 合并 labels，不再丢失 UI 未暴露字段（author、自定义标签）；「Label Tags」tab 提供全量 labels 直接编辑（P7）。
+- `EventEditor` 带编辑变动标志（dirty flag）：切换记录 / New / Cancel / 关闭时，未保存内容提示 保存 / 放弃 / 取消。
+- 保存冲突检测（P6）：sha256 指纹比对，磁盘被外部修改时弹「Overwrite?」确认，避免静默覆盖。
+- Help / About 菜单真正实现（P7）；退出确认框恢复（closeEvent）；移除 Thread（右键菜单与 ThreadManager）仅提示关闭。
+- i18n：`i18n.py`（JSON 翻译器 + Qt 标准按钮目录）、`translations/zh_CN.json` 全量文案（P11 补齐）、`--lang` 参数与 `UH_LANGUAGE` 环境变量。
+- `FilterDialog` 可按 source、focus label、包含/排除标签和时间范围筛选；`.hisfilter` 预设存取（utf-8，P7）。
 - `ThreadManagerDialog` 可调整 Thread、方向、份额和轴偏移。
+- 自然语言时间支持「世纪」区间（P8）：「21世纪」「公元前3世纪」「七世纪」解析为整世纪区间；顺带修复 400 年周期闰年末日（1600/2000/2400-12-31）回读错误。
+- 农历 `from_lunar` 支持闰月（P10）：lunar_python 负数月份约定 + 回读校验，不存在的闰月报错。
+- 持续事件悬停进度提示（F1）：Tooltip 显示光标所在「Year N of M」（旧版「第N年/共M年」移植）。
+- 时间轴中心编辑增强（F2/F3/F4）：右键 New event 预填点击处轴时间（T5-1）；保存后视图自动跳转到事件（T5-2，已在屏内不动）；单击事件在右侧 Event Details 面板展开完整正文（T5-5，`itemClicked` 信号实发，点击/拖拽按位移阈值区分）。
 
 ## 未完成
 
@@ -38,18 +48,21 @@
 - 非 `.his` 持久化：JSON、数据库和网络 Adapter 仍是设计预留。
 - 权限与协同：未实现 owner/visibility、proposal 或 review 模型。
 - 部署打包：当前仓库提供源码运行方式，尚未建立正式发布产物。
+- T5 时间轴中心编辑增强（known-issues §4 #34）：非模态侧边编辑器（T5-3）、轴上快速录入（T5-4）仍排期；位置感知新建 / 保存后跳转 / 单击详情面板已完成（F2/F3/F4）。
+- BCE 自绘年/月/日录入控件（决策第二阶段，排期后期）。
+- 刻度轴三级显示降级（史前仅年份 / 远古 BP 格式）与时/分/秒层级——排期（`spec/how/02-tick-stepper.md` §6）。
+- 只读 / Web source 的保存拒绝逻辑（当前无此类 source 类型，登记为预留）。
 
 ## 依赖与环境注意
 
-`UniversalHistory` 运行需要：
+`UniversalHistory` 运行需要（与 `requirements.txt` 一致）：
 
 ```text
 PyQt6>=6.0,<7.0
 lunar_python>=1.0
-requests>=2.0
 ```
 
-`requests` 来自旧版 `History/core.py` 解析器的导入依赖。建议使用独立虚拟环境。启动和 Adapter 解析都假定完整工作区中的 `History/` 与 `UniversalHistory/` 同级。
+`requests` 为可选依赖（仅加载 Web source 时惰性 import）。建议使用独立虚拟环境。P4 起代码不再依赖 sibling `History/` 仓库；仅默认数据目录 `History/depot` 按路径引用（假定完整工作区中 `History/` 与 `UniversalHistory/` 同级，可通过 `HisFileAdapter(depot_root=...)` 注入其他位置）。
 
 ## 最近验证
 
@@ -59,7 +72,25 @@ requests>=2.0
 QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -v
 ```
 
-结果：61 个测试全部通过。
+**2026-09-18 复核与修复**：在干净虚拟环境（PyQt6 + lunar_python + requests）中复跑曾发现 `test_his_adapter.test_load_example_file` 失败——`tests/test_his_adapter.py:16` 路径多拼一层 `..`（与 known-issues #5 的硬编码路径假定同源），已修复。同日完成两轮批量修复：
+
+- P1：编辑器 labels 合并修复（#26）、真实数据锁定测试、i18n 骨架、dirty flag 与确认提示、退出确认恢复；
+- P2：时间层（#9–#12、#14、#15）、渲染层（#17、#18、#21–#25）、UI 层（#27、#30、#31、#33）修复；新发现并已修复 ISO 时间格式被旧解析器误解析的回读缺陷（#35）；剩余对话框 i18n 文案补齐。
+- P4：`.his` 解析器移植进 `universal_history/parsing/`，sys.path 注入全部移除；顺带修复旧版解析缺陷 #1/#2/#3/#4/#5/#6/#7/#9；新增 20 个解析器回归测试（`tests/test_parsing.py`）；锁定计数不变（example 6、China_CN 8 文件/248、World_CN 6/235）。
+- P5：模型层修复（#1–#4）——`source_removed` 信号、upsert 单信号、重复 uuid 拒绝、EventIndex 谓词补齐；新增边界测试 `tests/test_workspace_boundaries.py`。
+- P6：保存冲突检测（#6）——`HisFileAdapter.save_file(force=False)` sha256 指纹比对 + `SaveConflictError`，UI 弹「Overwrite?」确认。
+- P7：UI 补全——Help/About、事件编辑器「Label Tags」tab、`.hisfilter` 预设存取、方向键平滑滚动（`tests/ui_tests/test_p7_features.py`）。
+- P8：「世纪」区间解析改进（旧版「世纪→00」粗糙替换移除，支持中文数字世纪）；顺带修复旧版继承的 400 年周期闰年末日回读 bug。
+- P9：渲染层——刻度 LOD 多层淡入淡出（#16）、绘制/命中可见性裁剪（#19）（`tests/render_tests/test_tick_layers.py`）。
+- P10：农历 `from_lunar` 闰月修复（#13）。
+- P11：i18n 中文文案全量补齐（含 Help/About 长文本与保存冲突对话框）。
+- F1–F4：持续事件悬停进度提示（「Year N of M」）；T5-1 位置感知新建、T5-2 保存后视图跳转、T5-5 单击详情侧边面板（`tests/ui_tests/test_details_panel.py`、`test_position_aware_create.py`、`tests/render_tests/test_reveal_time.py`、`test_hover_progress.py`）。
+
+```bash
+QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -v
+```
+
+结果：175 个测试全部通过（F4 后）。
 
 ## 最新设计裁决（记录于 UniversalHistory/docs/spec/）
 
@@ -67,10 +98,14 @@ QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -v
 2. **Index 是简化记录而非独立概念**：仅保留正文之外的摘要 + 指针，为减小传输尺寸而设计，由 Event 现场派生（`spec/how/04-models.md` §2）；旧版 .index 文件管线废弃。
 3. **事件归属与文件管理重新设计**（不沿用旧版混乱）：事件恰好归属一个 source、归属可见、写回原 source、新建默认归属当前 Thread 绑定 source（`spec/how/14-event-ownership.md`）。
 4. **以时间轴为主界面**：新建/编辑/删除从轴上下文发起，编辑器降级为轴的从属单事件对话框（`spec/how/15-timeline-centric-editing.md`）。
+5. **未保存内容一律提示保存**（用户决策 2026-09-18）：编辑器引入编辑变动标志（dirty flag），凡有未保存内容的操作（切换记录 / New / Cancel / 退出）都提示并给出保存选项（保存 / 放弃 / 取消）；移除 Thread 仅解绑显示、不涉及内容变动，只提示是否关闭。
+6. **全软件多国语言支持**（用户决策 2026-09-18）：接入 Qt 翻译体系（QTranslator / .ts），英文为源文案；退出确认恢复，文案经 i18n 提供。
+7. **BCE 录入分两阶段**（用户决策 2026-09-18）：先保持自然语言文本 + Calendar 近期日期（日记场景）；自绘 BCE 年/月/日控件排期后期。
+8. **旧版未完成项全量实现**（用户决策 2026-09-18）：Help/About、Label Tag Editor、filter 预设存盘（utf-8）、方向键平滑滚动、「世纪」解析改进为区间——**均已完成（P7/P8，158 测试全过）**；字段锁定保值与方向键已确认要做并补回归测试。
 
 ## 下一步建议
 
-1. 建立可脱离 sibling 仓库导入的解析器边界，评估将旧 `.his` 解析逻辑迁移进 `UniversalHistory` 或独立包。
-2. 为 `Workspace` 和 `HisFileAdapter` 补充保存冲突、空 source、重复 UUID 等边界测试。
+1. ~~建立可脱离 sibling 仓库导入的解析器边界，评估将旧 `.his` 解析逻辑迁移进 `UniversalHistory` 或独立包~~ ✅ P4 已完成（2026-09-18）。
+2. ~~为 `Workspace` 和 `HisFileAdapter` 补充保存冲突、空 source、重复 UUID 等边界测试~~ ✅ P5/P6 已完成（2026-09-18）。
 3. 定义 Agent Service 的最小 JSON schema 和 UI 同步信号/事件流。
 4. 引入 FastAPI/WebSocket 最小后端，复用 `Event`、`EventIndex` 和 `Workspace` 语义。
