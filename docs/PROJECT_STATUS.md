@@ -38,7 +38,7 @@
 - `ThreadManagerDialog` 可调整 Thread、方向、份额和轴偏移。
 - 自然语言时间支持「世纪」区间（P8）：「21世纪」「公元前3世纪」「七世纪」解析为整世纪区间；顺带修复 400 年周期闰年末日（1600/2000/2400-12-31）回读错误。
 - 农历 `from_lunar` 支持闰月（P10）：lunar_python 负数月份约定 + 回读校验，不存在的闰月报错。
-- 持续事件悬停进度提示（F1）：Tooltip 显示光标所在「Year N of M」（旧版「第N年/共M年」移植）。
+- 悬停实时提示（F1 + #39 定稿）：自绘十字线 + 跟随光标的浮动信息框（恢复旧版机制）——光标处时间 `(y/mm/dd)` 常显；悬停事件时追加摘要，持续事件带光标年 `(N/M)` 进度与起止区间；拖动时隐藏、可开关。
 - 时间轴中心编辑增强（F2/F3/F4）：右键 New event 预填点击处轴时间（T5-1）；保存后视图自动跳转到事件（T5-2，已在屏内不动）；单击事件在右侧 Event Details 面板展开完整正文（T5-5，`itemClicked` 信号实发，点击/拖拽按位移阈值区分）。
 - 非模态侧边编辑器 `EventEditorDock`（F5，T5-3）：编辑时时间轴保持可见可操作；隐藏 dock 保留未保存内容，显式关闭按 dirty flag 提示。
 - 快速录入 `QuickEntryDialog`（F6，T5-4）：标题 + 自然语言时间一步成事件，位置感知预填。
@@ -91,7 +91,7 @@ QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -v
 - P9：渲染层——刻度 LOD 多层淡入淡出（#16）、绘制/命中可见性裁剪（#19）（`tests/render_tests/test_tick_layers.py`）。
 - P10：农历 `from_lunar` 闰月修复（#13）。
 - P11：i18n 中文文案全量补齐（含 Help/About 长文本与保存冲突对话框）。
-- F1–F4：持续事件悬停进度提示（「Year N of M」）；T5-1 位置感知新建、T5-2 保存后视图跳转、T5-5 单击详情侧边面板（`tests/ui_tests/test_details_panel.py`、`test_position_aware_create.py`、`tests/render_tests/test_reveal_time.py`、`test_hover_progress.py`）。
+- F1–F4：悬停进度提示（后于 #39 定稿为自绘十字线 + 浮动信息框）；T5-1 位置感知新建、T5-2 保存后视图跳转、T5-5 单击详情侧边面板（`tests/ui_tests/test_details_panel.py`、`test_position_aware_create.py`、`tests/render_tests/test_reveal_time.py`、`test_hover_overlay.py`）。
 - F5–F8：T5-3 非模态侧边编辑器、T5-4 快速录入、BCE 天文纪年日期控件、刻度时/分/秒层级与三级显示降级——known-issues #32/#34 清零，T5 全绿。
 - F9–F11：JsonFileAdapter（schema `universal-history/v1`）；Agent API（FastAPI REST + WebSocket，`tests/service_tests/`）；Web 前端（单文件 canvas，JS 历法换算与 Python 端对拍一致，服务器冒烟通过）。
 - F12：PyInstaller 打包配置（`packaging/` 两个 spec，均实际构建验证；冻结服务端 `/` 与 `/api/sources` 冒烟 200）。
