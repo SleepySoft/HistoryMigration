@@ -79,7 +79,7 @@ universal-history
 - 时间轴中心编辑：位置感知新建（右键预填点击处时间）、保存后视图跳转、单击详情面板、非模态侧边编辑器、快速录入（标题+时间一步成事件）、BCE 天文纪年日期控件。
 - 多国语言：英文为源文案，翻译以 JSON 文件提供（内置 `zh_CN`）；通过 `--lang zh_CN` 参数或 `UH_LANGUAGE` 环境变量切换，默认跟随系统语言。
 - 数据安全：编辑器带未保存变动标志（dirty flag），切换记录 / 新建 / 取消 / 关闭时提示保存或放弃；退出应用有确认框；保存经 sha256 指纹做冲突检测。
-- Agent API 与 Web 前端：`python -m universal_history.service file.his` 启动 FastAPI REST + WebSocket 服务与 canvas Web 时间轴（`pip install -e .[service]`）；网页端 `Files…` 面板可加载 `--allow-root PATH` 暴露的服务端允许文件。
+- Agent API 与 Web 前端：`python -m universal_history.service file.his` 启动 FastAPI REST + WebSocket 服务与桌面级 canvas Web 工作台（`pip install -e .[service]`）；网页端提供富事件编辑器、Thread Manager、过滤、横纵切换、快速录入和右键编辑，并只能加载/写回 `--allow-root PATH` 暴露的服务端允许文件。
 - 打包发布：`packaging/` 提供 PyInstaller spec（桌面端与 Agent API 服务端），构建产物输出到 `dist/`。
 
 ### 常用操作

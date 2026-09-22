@@ -48,8 +48,8 @@
 ### Agent API 与 Web 前端
 
 - `JsonFileAdapter`（F9）：schema `universal-history/v1`，since/until 为 JDN 微秒整数；与 HisFileAdapter 共享 sha256 冲突检测。
-- Agent API（F10）：FastAPI 服务端 `universal_history/service/`——REST `/api/schema`、`/api/sources`、`/api/events`（含过滤与 index 形返回）、`/api/events/{uuid}`、`/api/parse_time`、`/api/files` 与 `/api/files/load`（仅限 `--allow-root` 暴露的服务端允许文件），POST/DELETE 事件；WebSocket `/ws` 广播全部 Workspace 信号；入口 `python -m universal_history.service`（加载 .his/.json）。
-- Web 前端（F11）：`service/web/index.html` 单文件 canvas 应用，复刻桌面端时间轴设计（Thread 布局、平移缩放、悬停、LOD 刻度），并提供 `Files…` 面板加载服务端允许的 .his/.json 文件；JS 历法换算与 Python 端逐点对拍一致（含 BCE、1582、闰日）。
+- Agent API（F10）：FastAPI 服务端 `universal_history/service/`——REST `/api/schema`、`/api/sources`、`/api/events`（含标签/时间过滤与 index 形返回）、`/api/events/{uuid}`、`/api/parse_time`、`/api/files`、`/api/files/load` 与 `/api/sources/{source}/save`（仅限 `--allow-root` 暴露的服务端允许文件），POST/DELETE 事件；WebSocket `/ws` 广播全部 Workspace 信号；入口 `python -m universal_history.service`（加载 .his/.json）。
+- Web 前端（F11）：`service/web/index.html` 桌面级单文件 canvas 工作台，提供 Thread 布局、平移缩放、悬停、LOD 刻度、横纵切换、菜单、Thread Manager、Filter、富事件编辑器（Form/Label Tags/dirty 确认）、右键编辑和快速录入；`Files…` 面板加载服务端允许的 .his/.json 文件，编辑可写回对应允许文件；JS 历法换算与 Python 端逐点对拍一致（含 BCE、1582、闰日）。
 - 部署打包（F12）：`packaging/universal_history.spec`（桌面端 windowed）与 `packaging/service.spec`（服务端 console）；pyproject 增 `service` extra、`universal-history-server` 入口与 package-data；两个 spec 均经真实 PyInstaller 构建验证，冻结服务端冒烟通过。
 
 ## 未完成
@@ -93,7 +93,7 @@ QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -v
 - P11：i18n 中文文案全量补齐（含 Help/About 长文本与保存冲突对话框）。
 - F1–F4：悬停进度提示（后于 #39 定稿为自绘十字线 + 浮动信息框）；T5-1 位置感知新建、T5-2 保存后视图跳转、T5-5 单击详情侧边面板（`tests/ui_tests/test_details_panel.py`、`test_position_aware_create.py`、`tests/render_tests/test_reveal_time.py`、`test_hover_overlay.py`）。
 - F5–F8：T5-3 非模态侧边编辑器、T5-4 快速录入、BCE 天文纪年日期控件、刻度时/分/秒层级与三级显示降级——known-issues #32/#34 清零，T5 全绿。
-- F9–F11：JsonFileAdapter（schema `universal-history/v1`）；Agent API（FastAPI REST + WebSocket，`tests/service_tests/`）；Web 前端（单文件 canvas，JS 历法换算与 Python 端对拍一致，服务器冒烟通过）。
+- F9–F11：JsonFileAdapter（schema `universal-history/v1`）；Agent API（FastAPI REST + WebSocket，`tests/test_agent_api.py`、`tests/test_service_files.py`）；Web 前端（桌面级单文件 canvas，JS 历法换算与 Python 端对拍一致，服务器冒烟通过）。
 - F12：PyInstaller 打包配置（`packaging/` 两个 spec，均实际构建验证；冻结服务端 `/` 与 `/api/sources` 冒烟 200）。
 
 ```bash
