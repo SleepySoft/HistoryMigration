@@ -48,8 +48,8 @@
 ### Agent API 与 Web 前端
 
 - `JsonFileAdapter`（F9）：schema `universal-history/v1`，since/until 为 JDN 微秒整数；与 HisFileAdapter 共享 sha256 冲突检测。
-- Agent API（F10）：FastAPI 服务端 `universal_history/service/`——REST `/api/schema`、`/api/sources`、`/api/events`（含过滤与 index 形返回）、`/api/events/{uuid}`、`/api/parse_time`，POST/DELETE 事件；WebSocket `/ws` 广播全部 Workspace 信号；入口 `python -m universal_history.service`（加载 .his/.json）。
-- Web 前端（F11）：`service/web/index.html` 单文件 canvas 应用，复刻桌面端时间轴设计（Thread 布局、平移缩放、悬停、LOD 刻度）；JS 历法换算与 Python 端逐点对拍一致（含 BCE、1582、闰日）。
+- Agent API（F10）：FastAPI 服务端 `universal_history/service/`——REST `/api/schema`、`/api/sources`、`/api/events`（含过滤与 index 形返回）、`/api/events/{uuid}`、`/api/parse_time`、`/api/files` 与 `/api/files/load`（仅限 `--allow-root` 暴露的服务端允许文件），POST/DELETE 事件；WebSocket `/ws` 广播全部 Workspace 信号；入口 `python -m universal_history.service`（加载 .his/.json）。
+- Web 前端（F11）：`service/web/index.html` 单文件 canvas 应用，复刻桌面端时间轴设计（Thread 布局、平移缩放、悬停、LOD 刻度），并提供 `Files…` 面板加载服务端允许的 .his/.json 文件；JS 历法换算与 Python 端逐点对拍一致（含 BCE、1582、闰日）。
 - 部署打包（F12）：`packaging/universal_history.spec`（桌面端 windowed）与 `packaging/service.spec`（服务端 console）；pyproject 增 `service` extra、`universal-history-server` 入口与 package-data；两个 spec 均经真实 PyInstaller 构建验证，冻结服务端冒烟通过。
 
 ## 未完成
