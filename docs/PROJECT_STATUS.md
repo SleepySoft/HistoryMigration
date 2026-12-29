@@ -2,6 +2,8 @@
 
 [明朝史试编](../UniversalHistory/examples/ming/)含 50 条待复核记录，可用于检查单点挂靠和多线对照。[递归研究技能](../UniversalHistory/SKILL/history-research/SKILL.md)说明如何沿链接补查与去重。[历史对象模型](../UniversalHistory/docs/spec/how/18-object-model.md)区分现有记录、已支持的阶段挂靠与规划中的证据和实体关系。
 
+[正文与 YAML 标注方案](../UniversalHistory/docs/spec/how/19-document-yaml.md)用一篇文章展示三个事件，当前为格式样例。
+
 ## 当前阶段
 
 UniversalHistory 只交付 FastAPI 后端和 Canvas 网页。运行与操作见 [README](../README.md)。原桌面入口、Qt 渲染和界面、翻译、专属测试及打包配置保存在 `UniversalHistory/recycled/`，不参与包发现和常规测试。History 保持旧版参考用途。

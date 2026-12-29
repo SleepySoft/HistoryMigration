@@ -4,6 +4,8 @@ HistoryMigration 是把旧版 `History` 桌面时间轴迁移到 `UniversalHisto
 
 [明朝史试编](UniversalHistory/examples/ming/)含 50 条待复核记录，可用于检查单点挂靠和多线对照。[递归研究技能](UniversalHistory/SKILL/history-research/SKILL.md)说明如何沿链接补查与去重。[历史对象模型](UniversalHistory/docs/spec/how/18-object-model.md)区分现有记录、已支持的阶段挂靠与规划中的证据和实体关系。
 
+[正文与 YAML 标注方案](UniversalHistory/docs/spec/how/19-document-yaml.md)用一篇文章展示三个事件，当前为格式样例。
+
 ## 仓库结构
 
 | 路径 | 说明 |
