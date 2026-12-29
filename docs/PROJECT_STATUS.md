@@ -15,6 +15,8 @@ UniversalHistory 只交付 FastAPI 后端和 Canvas 网页。运行与操作见 
 
 - Browse 支持全文检索、无日期筛选和同标签查找。Write 可以只写 Markdown。AI 分析由用户手动触发，需配置 UH_AI_URL、UH_AI_MODEL 和可选的 UH_AI_KEY。详见[资料与复合事件设计](../UniversalHistory/docs/spec/how/17-historical-evidence.md)。
 
+- 顶栏可即时切换简体中文和英文。首次使用跟随浏览器，手动选择保存在当前站点。切换语言不修改史料、文件名或 API 字段。
+
 - [独立命令脚本](../UniversalHistory/SKILL/universal-history-entry/scripts/uh.py) 支持文件定位、检索、摘要与正文回读、日期解析和批量录入。服务通过 `/api/agent/cli` 分发脚本，`/api/agent/search` 支持分页与时间范围过滤。网页可用 `/?year=211&years=46` 指定初始年代及跨度。
 - 网页通过 WebSocket 增量合并新增、修改和删除。筛选只复查变动 UUID，Canvas 局部重绘，保留未变事件的轨道、视口、准星和草稿。Live 暂停后按差异恢复。断线或积压过多时校准索引，来源未变时继续复用分区。网页编辑提交携带记录版本，过期提交返回 409。
 
