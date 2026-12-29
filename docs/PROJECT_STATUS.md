@@ -1,11 +1,13 @@
 # Project Status
 
+[明朝史试编](../UniversalHistory/examples/ming/)含 50 条待复核记录，可用于检查单点挂靠和多线对照。[递归研究技能](../UniversalHistory/SKILL/history-research/SKILL.md)说明如何沿链接补查与去重。[历史对象模型](../UniversalHistory/docs/spec/how/18-object-model.md)区分现有记录、已支持的阶段挂靠与规划中的证据和实体关系。
+
 ## 当前阶段
 
 UniversalHistory 只交付 FastAPI 后端和 Canvas 网页。运行与操作见 [README](../README.md)。原桌面入口、Qt 渲染和界面、翻译、专属测试及打包配置保存在 `UniversalHistory/recycled/`，不参与包发现和常规测试。History 保持旧版参考用途。
 
 - Workspace 使用实例级 Python 回调，WebSocket 在所属事件循环发送变更。后端无需 Qt。
-- [网页布局](../UniversalHistory/docs/spec/how/07-layout.md) 使用同一套算法处理平移、缩放和 Live 变更。持续事件的标题在可视段内居中，单点按比例显示标记或卡片。密集记录通过计数标记展开，支持单点卡片拖动和手动固定轨道。每条线索最多缓存 32 组缩放及容量组合，刷新页面会清空自动缓存。
+- [网页布局](../UniversalHistory/docs/spec/how/07-layout.md) 使用同一套算法处理平移、缩放和 Live 变更。持续事件的标题在可视段内居中，单点按比例显示圆点或引线标题。密集记录通过计数标记展开，支持单点标题拖动和手动固定轨道。每条线索最多缓存 32 组缩放及容量组合，刷新页面会清空自动缓存。
 - 时间轴保留双侧多 Thread、横纵切换和权重设置。分隔条与时间轴可拖动，绘制和空白处命中共享分区坐标。
 - 准星跟随光标，显示时间、事件摘要、来源、起止日期和持续事件的年份进度。提示在画布内自动换侧。
 - 文件库支持本地目录浏览、空文件创建、设备导入、GitHub 与 [发布 API](../UniversalHistory/docs/file-access.md)。全局新建明确选择目标，线索内新建自动带入绑定路径。设备和网络导入编辑副本。

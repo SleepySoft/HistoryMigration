@@ -2,6 +2,8 @@
 
 HistoryMigration 是把旧版 `History` 桌面时间轴迁移到 `UniversalHistory` 的工作区。它本身不是一个新的 Python 包，而是通过 Git submodule 组织两个项目，并提供迁移分析、开发规范和入口说明。
 
+[明朝史试编](UniversalHistory/examples/ming/)含 50 条待复核记录，可用于检查单点挂靠和多线对照。[递归研究技能](UniversalHistory/SKILL/history-research/SKILL.md)说明如何沿链接补查与去重。[历史对象模型](UniversalHistory/docs/spec/how/18-object-model.md)区分现有记录、已支持的阶段挂靠与规划中的证据和实体关系。
+
 ## 仓库结构
 
 | 路径 | 说明 |
@@ -88,10 +90,10 @@ python UniversalHistory/SKILL/universal-history-entry/scripts/uh.py batch --sour
 
 ### 混合事件布局
 
-持续事件按实际起止日期绘制，标题在可见部分居中。单点的圆点标定日期，引导线连接可避让的卡片。缩小时卡片逐级收起，空间不足时点击 **+数量** 查看分组或放大。
+持续事件按实际起止日期绘制，标题在可见部分居中。单点的圆点标定日期，引导线连接可避让的悬浮标题。缩小时标题逐级收起，空间不足时点击 **+数量** 查看分组或放大。
 
 - **Layout & sources** 可按线索选择 Auto、Periods first 或 Points first。平移保留轨道，缩放优先复用最近布局。**View → Optimize layout** 主动整理空隙。
-- **Alt + 拖动** 调整单点卡片位置，不改变日期。右键可固定或释放轨道、批量固定当前排列。固定偏好保存在浏览器，轨道容量不足时仍会避让或分组。
+- **Alt + 拖动** 调整单点标题位置，不改变日期。右键可固定或释放轨道、批量固定当前排列。固定偏好保存在浏览器，轨道容量不足时仍会避让或分组。
 - **Shift** 对照准星时间上的多条线索，**空格** 冻结或释放当前提示。
 
 ## 测试
