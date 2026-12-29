@@ -13,6 +13,8 @@ UniversalHistory 只交付 FastAPI 后端和 Canvas 网页。运行与操作见 
 - 网页仍按来源建立线索。桌面特有交互需逐项对照 [旧版功能矩阵](history_legacy_spec/what/99-status-matrix.md) 验收。旧数据中已发现记录拆分和公元 1 年缺失问题，仍需单独处理。
 - [Agent 录入技能](../UniversalHistory/SKILL/universal-history-entry/SKILL.md) 已随服务打包。支持单文件批量预览、追加、重试去重与磁盘冲突拒绝。单个 ISO 日期在 .his 回读时使用与录入一致的解析方式。
 
+- Browse 支持全文检索、无日期筛选和同标签查找。Write 可以只写 Markdown。AI 分析由用户手动触发，需配置 UH_AI_URL、UH_AI_MODEL 和可选的 UH_AI_KEY。详见[资料与复合事件设计](../UniversalHistory/docs/spec/how/17-historical-evidence.md)。
+
 - [独立命令脚本](../UniversalHistory/SKILL/universal-history-entry/scripts/uh.py) 支持文件定位、检索、摘要与正文回读、日期解析和批量录入。服务通过 `/api/agent/cli` 分发脚本，`/api/agent/search` 支持分页与时间范围过滤。网页可用 `/?year=211&years=46` 指定初始年代及跨度。
 - 网页通过 WebSocket 增量合并新增、修改和删除。筛选只复查变动 UUID，Canvas 局部重绘，保留未变事件的轨道、视口、准星和草稿。Live 暂停后按差异恢复。断线或积压过多时校准索引，来源未变时继续复用分区。网页编辑提交携带记录版本，过期提交返回 409。
 
