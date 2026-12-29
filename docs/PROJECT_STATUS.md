@@ -5,6 +5,7 @@
 UniversalHistory 只交付 FastAPI 后端和 Canvas 网页。运行与操作见 [README](../README.md)。原桌面入口、Qt 渲染和界面、翻译、专属测试及打包配置保存在 `UniversalHistory/recycled/`，不参与包发现和常规测试。History 保持旧版参考用途。
 
 - Workspace 使用实例级 Python 回调，WebSocket 在所属事件循环发送变更。后端无需 Qt。
+- [网页布局](../UniversalHistory/docs/spec/how/07-layout.md) 使用同一套算法处理平移、缩放和 Live 变更。持续事件的标题在可视段内居中，单点按比例显示标记或卡片。密集记录通过计数标记展开，支持单点卡片拖动和手动固定轨道。每条线索最多缓存 32 组缩放及容量组合，刷新页面会清空自动缓存。
 - 时间轴保留双侧多 Thread、横纵切换和权重设置。分隔条与时间轴可拖动，绘制和空白处命中共享分区坐标。
 - 准星跟随光标，显示时间、事件摘要、来源、起止日期和持续事件的年份进度。提示在画布内自动换侧。
 - 文件库支持本地目录浏览、空文件创建、设备导入、GitHub 与 [发布 API](../UniversalHistory/docs/file-access.md)。全局新建明确选择目标，线索内新建自动带入绑定路径。设备和网络导入编辑副本。
@@ -35,7 +36,7 @@ UniversalHistory 只交付 FastAPI 后端和 Canvas 网页。运行与操作见 
 
 - `JsonFileAdapter`（F9）：schema `universal-history/v1`，since/until 为 JDN 微秒整数；与 HisFileAdapter 共享 sha256 冲突检测。
 - Agent API（F10）：FastAPI 服务端 `universal_history/service/`——REST `/api/schema`、`/api/sources`、`/api/events`（含标签/时间过滤与 index 形返回）、`/api/events/{uuid}`、`/api/parse_time`、`/api/files`、`/api/files/load` 与 `/api/sources/{source}/save`（仅限 `--allow-root` 暴露的服务端允许文件），POST/DELETE 事件；WebSocket `/ws` 广播全部 Workspace 信号；入口 `python -m universal_history.service`（加载 .his/.json）。
-- Web 前端（F11）：`service/web/index.html` 桌面级单文件 canvas 工作台，提供 Thread 布局、平移缩放、悬停、LOD 刻度、横纵切换、菜单、Thread Manager、Filter、富事件编辑器（Form/Label Tags/dirty 确认）、右键编辑和快速录入；`Files…` 面板加载服务端允许的 .his/.json 文件，编辑可写回对应允许文件；JS 历法换算与 Python 端逐点对拍一致（含 BCE、1582、闰日）。
+- Web 前端（F11）：`service/web/index.html` Canvas 工作台与独立布局、绘制和同步脚本，提供 Thread 布局、平移缩放、悬停、LOD 刻度、横纵切换、菜单、Thread Manager、Filter、富事件编辑器（Form/Label Tags/dirty 确认）、右键编辑和快速录入；`Files…` 面板加载服务端允许的 .his/.json 文件，编辑可写回对应允许文件；JS 历法换算与 Python 端逐点对拍一致（含 BCE、1582、闰日）。
 - 部署打包（F12）：`packaging/universal_history.spec`（桌面端 windowed）与 `packaging/service.spec`（服务端 console）；pyproject 增 `service` extra、`universal-history-server` 入口与 package-data；两个 spec 均经真实 PyInstaller 构建验证，冻结服务端冒烟通过。
 
 ## 未完成
