@@ -66,6 +66,8 @@ Browse 支持全文检索、无日期筛选和同标签查找。Write 可以只�
 
 [旧库事件提取试验](UniversalHistory/experiments/history_extraction/README.md) 只读扫描 14 个历史文件，逐条核对 12 条记录的 29 个片段，比较人物提取方法和跨来源关联。
 
+[nodegoat 与 Gramps Web 替代性评估](docs/ALTERNATIVES.md) 记录了交叉引用、时间轴组件实测及原文件工作流的差异。
+
 顶栏可即时切换简体中文和英文。首次使用跟随浏览器，手动选择保存在当前站点。切换语言不修改史料、文件名或 API 字段。
 
 [命令脚本](UniversalHistory/SKILL/universal-history-entry/scripts/uh.py) 只需 Python 3.10+。在当前 README 所在目录运行。若网页使用其他端口，在子命令前加 `--url http://127.0.0.1:端口`。用 `/?year=211&years=46` 可将网页定位到以 211 年为中心的约 46 年范围。
