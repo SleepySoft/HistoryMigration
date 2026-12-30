@@ -8,6 +8,8 @@ HistoryMigration 是把旧版 `History` 桌面时间轴迁移到 `UniversalHisto
 
 [旧库时间解析对照](UniversalHistory/experiments/time_trial/README.md)覆盖 480 条时间字段和 60 段原文，另有 18 项历法核验。试验不改变工作台解析行为。
 
+[时间表达式离线原型](UniversalHistory/experiments/time_expressions/README.md)演示缺失依据时保留原文、补充后重新求值、冲突时阻止下游误用。尚未接入工作台。
+
 ## 仓库结构
 
 | 路径 | 说明 |
