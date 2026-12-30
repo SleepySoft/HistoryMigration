@@ -1,5 +1,7 @@
 # Project Status
 
+网页打开文件时默认定位主要时段。按 Home 返回，按 Ctrl+0 查看全部时段。各线索分别判断时间范围，远离主体的少数时间端点只影响初始取景，数据和分轨保持完整。
+
 [Web 时间轴压力测试](../UniversalHistory/experiments/web_stress/README.md)覆盖旧库样本和最多 5 万条合成记录，分别测量平移、缩放、导入与实时增删。工作区用 UUID 索引加速加载，网页按可视时间范围和缓冲区排布单点，复用持续事件分轨与近期缩放方案。频繁编辑的 YAML 建议每文件约 500 条，接近 1,000 条可考虑拆分，详见[单文件规模建议](../UniversalHistory/docs/file-access.md#单文件规模)。
 
 [明朝史试编](../UniversalHistory/examples/ming/)含 50 条待复核记录，可用于检查单点挂靠和多线对照。[递归研究技能](../UniversalHistory/SKILL/history-research/SKILL.md)说明如何沿链接补查与去重。[历史对象模型](../UniversalHistory/docs/spec/how/18-object-model.md)区分现有记录、已支持的阶段挂靠与规划中的证据和实体关系。

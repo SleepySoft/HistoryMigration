@@ -49,7 +49,7 @@ python -m pip install -e ".[test]"
 python -m universal_history --allow-root ../History/depot
 ```
 
-打开 [本地工作台](http://127.0.0.1:8000/)，点击 **Open files** 加载文件，再用 **Fit to view** 定位事件。命令行也可直接传入文件路径。`python -m universal_history.service` 使用同一入口。
+打开 [本地工作台](http://127.0.0.1:8000/)，通过 **打开文件** 加载后自动定位主要时段。按 **Home** 回到主要时段，按 **Ctrl+0** 或点 **全部时段** 查看包括远古记录在内的全景。命令行也可直接传入文件路径。`python -m universal_history.service` 使用同一入口。
 
 服务默认监听本机，尚无认证。允许目录中的文件可以被网页写回，试用时建议指定数据副本所在目录。
 
