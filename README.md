@@ -6,6 +6,8 @@ HistoryMigration 是把旧版 `History` 桌面时间轴迁移到 `UniversalHisto
 
 [正文与 YAML 标注方案](UniversalHistory/docs/spec/how/19-document-yaml.md)已支持独立 YAML、Markdown 或 TXT 正文与同名 YAML 配对。原文和事件分别保存，一篇文章可标注多条事件。
 
+[旧库时间解析对照](UniversalHistory/experiments/time_trial/README.md)覆盖 480 条时间字段和 60 段原文，另有 18 项历法核验。试验不改变工作台解析行为。
+
 ## 仓库结构
 
 | 路径 | 说明 |
