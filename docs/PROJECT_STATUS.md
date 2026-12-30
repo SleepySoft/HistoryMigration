@@ -2,7 +2,7 @@
 
 [明朝史试编](../UniversalHistory/examples/ming/)含 50 条待复核记录，可用于检查单点挂靠和多线对照。[递归研究技能](../UniversalHistory/SKILL/history-research/SKILL.md)说明如何沿链接补查与去重。[历史对象模型](../UniversalHistory/docs/spec/how/18-object-model.md)区分现有记录、已支持的阶段挂靠与规划中的证据和实体关系。
 
-[正文与 YAML 标注方案](../UniversalHistory/docs/spec/how/19-document-yaml.md)用一篇文章展示三个事件，当前为格式样例。
+[正文与 YAML 标注方案](../UniversalHistory/docs/spec/how/19-document-yaml.md)已支持独立 YAML、Markdown 或 TXT 正文与同名 YAML 配对。原文和事件分别保存，一篇文章可标注多条事件。
 
 ## 当前阶段
 
@@ -49,8 +49,8 @@ UniversalHistory 只交付 FastAPI 后端和 Canvas 网页。运行与操作见 
 ### Agent API 与 Web 前端
 
 - `JsonFileAdapter`（F9）：schema `universal-history/v1`，since/until 为 JDN 微秒整数；与 HisFileAdapter 共享 sha256 冲突检测。
-- Agent API（F10）：FastAPI 服务端 `universal_history/service/`——REST `/api/schema`、`/api/sources`、`/api/events`（含标签/时间过滤与 index 形返回）、`/api/events/{uuid}`、`/api/parse_time`、`/api/files`、`/api/files/load` 与 `/api/sources/{source}/save`（仅限 `--allow-root` 暴露的服务端允许文件），POST/DELETE 事件；WebSocket `/ws` 广播全部 Workspace 信号；入口 `python -m universal_history.service`（加载 .his/.json）。
-- Web 前端（F11）：`service/web/index.html` Canvas 工作台与独立布局、绘制和同步脚本，提供 Thread 布局、平移缩放、悬停、LOD 刻度、横纵切换、菜单、Thread Manager、Filter、富事件编辑器（Form/Label Tags/dirty 确认）、右键编辑和快速录入；`Files…` 面板加载服务端允许的 .his/.json 文件，编辑可写回对应允许文件；JS 历法换算与 Python 端逐点对拍一致（含 BCE、1582、闰日）。
+- Agent API（F10）：FastAPI 服务端 `universal_history/service/`——REST `/api/schema`、`/api/sources`、`/api/events`（含标签/时间过滤与 index 形返回）、`/api/events/{uuid}`、`/api/parse_time`、`/api/files`、`/api/files/load` 与 `/api/sources/{source}/save`（仅限 `--allow-root` 暴露的服务端允许文件），POST/DELETE 事件；WebSocket `/ws` 广播全部 Workspace 信号；入口 `python -m universal_history.service`（加载 .his/.json/.yaml/.yml）。
+- Web 前端（F11）：`service/web/index.html` Canvas 工作台与独立布局、绘制和同步脚本，提供 Thread 布局、平移缩放、悬停、LOD 刻度、横纵切换、菜单、Thread Manager、Filter、富事件编辑器（Form/Label Tags/dirty 确认）、右键编辑和快速录入；`Files…` 面板加载服务端允许的 .his/.json/.yaml/.yml 文件，编辑可写回对应允许文件；JS 历法换算与 Python 端逐点对拍一致（含 BCE、1582、闰日）。
 - 部署打包（F12）：`packaging/universal_history.spec`（桌面端 windowed）与 `packaging/service.spec`（服务端 console）；pyproject 增 `service` extra、`universal-history-server` 入口与 package-data；两个 spec 均经真实 PyInstaller 构建验证，冻结服务端冒烟通过。
 
 ## 未完成
