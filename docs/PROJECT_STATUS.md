@@ -8,6 +8,8 @@
 
 [时间表达式离线原型](../UniversalHistory/experiments/time_expressions/README.md)演示缺失依据时保留原文、补充后重新求值、冲突时阻止下游误用。尚未接入工作台。
 
+[ADR-0001](../UniversalHistory/docs/adr/0001-historical-time.md) 已采纳[历史时间设计](../UniversalHistory/docs/spec/how/20-historical-time.md)，保留原文和标准表达式，按需求解为 JDN 时间对象，在现有时间轴混排。工作台集成尚待实现。
+
 ## 当前阶段
 
 UniversalHistory 只交付 FastAPI 后端和 Canvas 网页。运行与操作见 [README](../README.md)。原桌面入口、Qt 渲染和界面、翻译、专属测试及打包配置保存在 `UniversalHistory/recycled/`，不参与包发现和常规测试。History 保持旧版参考用途。

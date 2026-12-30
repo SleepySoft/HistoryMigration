@@ -10,6 +10,8 @@ HistoryMigration 是把旧版 `History` 桌面时间轴迁移到 `UniversalHisto
 
 [时间表达式离线原型](UniversalHistory/experiments/time_expressions/README.md)演示缺失依据时保留原文、补充后重新求值、冲突时阻止下游误用。尚未接入工作台。
 
+[ADR-0001](UniversalHistory/docs/adr/0001-historical-time.md) 已采纳[历史时间设计](UniversalHistory/docs/spec/how/20-historical-time.md)，保留原文和标准表达式，按需求解为 JDN 时间对象，在现有时间轴混排。工作台集成尚待实现。
+
 ## 仓库结构
 
 | 路径 | 说明 |
