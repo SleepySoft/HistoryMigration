@@ -1,5 +1,7 @@
 # Project Status
 
+[Web 时间轴压力测试](../UniversalHistory/experiments/web_stress/README.md)覆盖旧库样本和最多 2 万条合成记录，分别测量平移、缩放、导入与实时增删。
+
 [明朝史试编](../UniversalHistory/examples/ming/)含 50 条待复核记录，可用于检查单点挂靠和多线对照。[递归研究技能](../UniversalHistory/SKILL/history-research/SKILL.md)说明如何沿链接补查与去重。[历史对象模型](../UniversalHistory/docs/spec/how/18-object-model.md)区分现有记录、已支持的阶段挂靠与规划中的证据和实体关系。
 
 [正文与 YAML 标注方案](../UniversalHistory/docs/spec/how/19-document-yaml.md)已支持独立 YAML、Markdown 或 TXT 正文与同名 YAML 配对。原文和事件分别保存，一篇文章可标注多条事件。

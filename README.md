@@ -1,5 +1,7 @@
 # HistoryMigration
 
+[Web 时间轴压力测试](UniversalHistory/experiments/web_stress/README.md)覆盖旧库样本和最多 2 万条合成记录，分别测量平移、缩放、导入与实时增删。
+
 HistoryMigration 是把旧版 `History` 桌面时间轴迁移到 `UniversalHistory` 的工作区。它本身不是一个新的 Python 包，而是通过 Git submodule 组织两个项目，并提供迁移分析、开发规范和入口说明。
 
 [明朝史试编](UniversalHistory/examples/ming/)含 50 条待复核记录，可用于检查单点挂靠和多线对照。[递归研究技能](UniversalHistory/SKILL/history-research/SKILL.md)说明如何沿链接补查与去重。[历史对象模型](UniversalHistory/docs/spec/how/18-object-model.md)区分现有记录、已支持的阶段挂靠与规划中的证据和实体关系。
