@@ -8,6 +8,8 @@
 
 [Web 时间轴压力测试](../UniversalHistory/experiments/web_stress/README.md)覆盖旧库样本和最多 5 万条合成记录，分别测量平移、缩放、导入与实时增删。工作区用 UUID 索引加速加载，网页按可视时间范围和缓冲区排布单点，复用持续事件分轨与近期缩放方案。频繁编辑的 YAML 建议每文件约 500 条，接近 1,000 条可考虑拆分，详见[单文件规模建议](../UniversalHistory/docs/file-access.md#单文件规模)。
 
+[地理视图](../UniversalHistory/docs/spec/how/23-history-map.md)支持浮动、并排、仅地图和仅时间轴。可按准星年份查看地名与历史图层，框选或绘制区域建立地域线索。默认离线地形，现代街道需联网。自建图层保存在当前站点的浏览器中，可导出 GeoJSON。内置清代地名与示意路线，精确历史疆域需要另行导入。
+
 [清朝史阅读框架](../UniversalHistory/examples/qing/)从 1583 年建州起兵至 1912 年清帝退位，分为 160 条事件和 47 位人物两个 JSON 文件。可按主次和主题筛选，也可直接阅读[带来源和人物关联的编年表](../UniversalHistory/examples/qing/阅读表.md)。本批尚待原典复核。
 
 [明朝史试编](../UniversalHistory/examples/ming/)含 50 条待复核记录，可用于检查单点挂靠和多线对照。[递归研究技能](../UniversalHistory/SKILL/history-research/SKILL.md)从一个事件或年代出发，先梳理有出处的主线和转折，再按节点编号展开支线。默认交付阅读草稿，保留未决问题和续查入口。[历史对象模型](../UniversalHistory/docs/spec/how/18-object-model.md)区分现有记录、已支持的阶段挂靠与规划中的证据和实体关系。
