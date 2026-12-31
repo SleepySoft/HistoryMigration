@@ -1,5 +1,7 @@
 # Project Status
 
+在工作台选择 **打开文件 → 打开清朝史** 即可同时加载《清朝纪事》和《清代人物》。首次打开会在资料库创建可编辑副本，再次打开会保留本地修改。
+
 网页工作台通过 [HistoryTimeline 公开 API](../UniversalHistory/docs/spec/how/22-history-timeline.md) 使用时间轴。坐标、分轨、绘制、准星和增量更新由控件负责，工作台管理文件、编辑、网络和布局持久化。可直接打开[离线双实例示例](../UniversalHistory/universal_history/service/web/history-timeline/demo.html)。
 
 时间跳转（G）支持年份、日期、时段和相对当前年的导航，可保持缩放。刻度和准星以万、千万、亿或英文 K、M、B 表示长年份。时间解析接口支持带单位的固定年份，原文保持不变。
